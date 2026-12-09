@@ -205,6 +205,9 @@ h2 {
 .contact-inner { align-items: center; grid-template-columns: minmax(0, 44rem); justify-items: start; justify-content: center; row-gap: 18px; }
 .contact p:not(.label) { margin-top: 16px; max-width: 42ch; }
 .contact-inner .button { justify-self: start; }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.contact-copy > p:first-child { margin-top: 0; }
+.contact-copy .button { margin-top: 18px; }
 
 .page-hero {
   border-bottom: 1px solid var(--line);
