@@ -1,3 +1,5 @@
+> **SUPERSEDED:** This document is historical. The current site authority is [tests/site-contract.mjs](tests/site-contract.mjs).
+
 # SPEC - Hooksmith site v2
 
 Derived from `BRIEF.md` (frozen). Source of approved copy: `Shared/hooksmith/site/index.html` (v1).

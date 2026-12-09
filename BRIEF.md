@@ -1,3 +1,5 @@
+> **SUPERSEDED:** This document is historical. The current site authority is [tests/site-contract.mjs](tests/site-contract.mjs).
+
 # BRIEF - Hooksmith public site v2 (frozen)
 
 ## What the artifact is

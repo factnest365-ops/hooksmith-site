@@ -149,6 +149,8 @@ h1 span { color: var(--heat); }
   justify-content: space-between;
   gap: 22px;
   width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
   padding: 13px 17px;
   background: var(--heat);
   color: #1d0b06;
@@ -388,7 +390,7 @@ h1 em { font-style: normal; color: var(--heat); }
   letter-spacing: .06em;
   animation: mkFade .8s ease both;
 }
-.mk-nav a { color: #fff; white-space: nowrap; transition: opacity .2s ease; }
+.mk-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px 8px; color: #fff; white-space: nowrap; transition: opacity .2s ease; }
 .mk-nav a:hover { opacity: .7; }
 .mk-rule { flex: 1; height: max(1px, calc(var(--u) * 1.4)); background: rgb(255 255 255 / .75); }
 .mk-title {
@@ -599,16 +601,19 @@ h1 em { font-style: normal; color: var(--heat); }
 .stk-img-b { height: clamp(160px, 22vw, 340px); object-position: bottom; }
 .stk-img-main { aspect-ratio: 4 / 3; height: auto; object-position: top left; }
 .about-text .wd { white-space: nowrap; }
-.faq-mini { margin-top: 48px; max-width: 840px; }
-.faq-mini details { border-top: 1px solid var(--line); padding: 20px 2px; }
+.faq-mini { padding-bottom: clamp(56px, 7vw, 105px); }
+.faq-mini details { border-top: 1px solid var(--line); padding-block: 20px; }
 .faq-mini details:last-child { border-bottom: 1px solid var(--line); }
-.faq-mini summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; }
+.faq-mini summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 24px; list-style: none; }
+.faq-mini summary::-webkit-details-marker { display: none; }
+.faq-mini summary::after { content: ""; flex: 0 0 10px; height: 10px; margin-right: 4px; border-right: 2px solid var(--heat); border-bottom: 2px solid var(--heat); transform: rotate(45deg); }
+.faq-mini details[open] summary::after { transform: rotate(225deg); }
+.faq-mini summary:focus-visible { outline: 2px solid var(--heat); outline-offset: 5px; }
 .faq-mini details p { color: var(--mist); margin-top: 10px; line-height: 1.65; max-width: 46rem; }
 
 @media (max-width: 650px) {
   /* Hero: phone-proof sizing, same design (audit patch) */
   .mk-nav { gap: 6px; padding: 10px 12px 0; font-size: 16px; letter-spacing: .03em; justify-content: center; }
-  .mk-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px 8px; }
   .mk-nav a:focus-visible { outline-offset: 2px; }
   .mk-title { margin: 6px 12px 0; font-size: clamp(52px, 17.2vw, 78px); }
   .mk-stage { padding-top: 10px; }

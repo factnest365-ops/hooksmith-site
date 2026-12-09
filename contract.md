@@ -1,3 +1,5 @@
+> **SUPERSEDED:** This document is historical. The current site authority is [tests/site-contract.mjs](tests/site-contract.mjs).
+
 # CONTRACT - Hooksmith public site v2 (frozen technical interface)
 
 This document pins the buildable/testable interface for the v2 artifact. It is derived from

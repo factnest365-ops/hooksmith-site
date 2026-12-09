@@ -1,3 +1,5 @@
+> **SUPERSEDED:** This document is historical. The current site authority is [tests/site-contract.mjs](tests/site-contract.mjs).
+
 # RULINGS - resolved conflicts and material changes (orchestrator, step 4)
 
 ## R1 - Real brand logo arrived (2026-11-11, from Boss)
