@@ -402,7 +402,7 @@ h1 em { font-style: normal; color: var(--heat); }
   display: flex;
   justify-content: space-between;
   margin: calc(var(--u) * 8) calc(var(--u) * 24) 0;
-  font: 400 min(calc(var(--u) * 288.6), 240px) / 1 Anton, sans-serif;
+  font: 400 min(calc(var(--u) * 288.6), 320px) / 1 Anton, sans-serif;
   letter-spacing: 0;
   color: #fff;
 }
@@ -421,7 +421,7 @@ h1 em { font-style: normal; color: var(--heat); }
 }
 .mk-ring {
   position: relative;
-  width: min(calc(var(--u) * 886), 92vw, max(200px, calc((100svh - 400px) * 0.858)));
+  width: min(calc(var(--u) * 886), 92vw, max(300px, calc((100svh - 400px) * 0.858)));
   transform-origin: 50% 33%;
   animation: mkFade 1s ease both;
   animation-delay: 1.05s;
