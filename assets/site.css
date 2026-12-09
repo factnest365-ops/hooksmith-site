@@ -458,7 +458,7 @@ h1 em { font-style: normal; color: var(--heat); }
 .statement-wrap .stat-frame { margin: 0 auto 52px; text-align: left; }
 
 @media (max-width: 650px) {
-  .mk-nav { flex-wrap: wrap; row-gap: 10px; font-size: 15px; padding: 16px 20px 0; }
+  .mk-nav { flex-wrap: nowrap; gap: 4px; row-gap: 0; font-size: 14px; padding: 16px 12px 0; }
   .mk-rule { display: none; }
   .mk-title { margin: 10px 14px 0; font-size: calc(var(--u) * 300); }
   .mk-stage { margin-top: calc(var(--u) * -120); justify-content: flex-start; padding-top: 2vh; }
@@ -549,7 +549,7 @@ h1 em { font-style: normal; color: var(--heat); }
 .mq { padding: clamp(56px, 9vw, 110px) 0 8px; overflow: hidden; }
 .mq-row { display: flex; gap: 12px; width: max-content; will-change: transform; margin-bottom: 12px; }
 .mq-tile { width: 420px; height: 270px; flex: 0 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
-.mq-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mq-tile img, .mq-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mq-text { display: flex; align-items: center; justify-content: center; background: #171211; padding: 22px; text-align: center; }
 .mq-text span { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(20px, 2vw, 30px); line-height: 1.2; color: var(--bone); }
 .mq-text.mq-heat span { color: var(--heat); }
@@ -595,9 +595,10 @@ h1 em { font-style: normal; color: var(--heat); }
 .stk-imgs { display: grid; grid-template-columns: 40% 60%; gap: 12px; margin-top: 26px; }
 .stk-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .stk-imgs img { width: 100%; object-fit: cover; border-radius: 40px; border: 1px solid var(--line); display: block; }
-.stk-img-a { height: clamp(130px, 16vw, 230px); }
-.stk-img-b { height: clamp(160px, 22vw, 340px); }
-.stk-img-main { height: 100%; }
+.stk-img-a { height: clamp(130px, 16vw, 230px); object-position: top; }
+.stk-img-b { height: clamp(160px, 22vw, 340px); object-position: bottom; }
+.stk-img-main { aspect-ratio: 4 / 3; height: auto; object-position: top left; }
+.about-text .wd { white-space: nowrap; }
 .faq-mini { margin-top: 48px; max-width: 840px; }
 .faq-mini details { border-top: 1px solid var(--line); padding: 20px 2px; }
 .faq-mini details:last-child { border-bottom: 1px solid var(--line); }
