@@ -43,6 +43,8 @@ for (const [route, html] of pages) {
 }
 
 const homepage = pages.get("/");
+assert.doesNotMatch(homepage, /\/assets\/web(?:1|2|4|8|9|10|11)\.(?:mp4|jpg)/, "Do not serve the still clip or template previews with baked-in proof claims");
+assert.equal(existsSync(join(root, "assets/web9.mp4")), false, "Remove the unused single-frame video");
 assert.match(homepage, /<h1[^>]*aria-label="Hooksmith">/);
 assert.ok(homepage.includes("/assets/ring.webp") && readFileSync(join(root, "assets/site.css"), "utf8").includes("wall.webp"), "MK hero media");
 for (const service of ["Business Websites", "Landing Pages", "Website Redesigns", "Mobile-First Design", "Tap-to-Call and WhatsApp Buttons", "Search-Ready Setup"]) {
