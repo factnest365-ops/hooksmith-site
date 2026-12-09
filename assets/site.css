@@ -594,7 +594,7 @@ h1 em { font-style: normal; color: var(--heat); }
 .ghost-btn:active { transform: scale(.97); }
 .stk-imgs { display: grid; grid-template-columns: 40% 60%; gap: 12px; margin-top: 26px; }
 .stk-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.stk-imgs img { width: 100%; object-fit: cover; border-radius: 40px; border: 1px solid var(--line); display: block; }
+.stk-imgs img, .stk-imgs video { width: 100%; object-fit: cover; border-radius: 40px; border: 1px solid var(--line); display: block; }
 .stk-img-a { height: clamp(130px, 16vw, 230px); object-position: top; }
 .stk-img-b { height: clamp(160px, 22vw, 340px); object-position: bottom; }
 .stk-img-main { aspect-ratio: 4 / 3; height: auto; object-position: top left; }
