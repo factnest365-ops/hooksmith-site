@@ -669,7 +669,8 @@ html, body { overflow-x: clip; }
 @media print { .about-text .ch { opacity: 1 !important; } .mq-tile video { display: none; } }
 
 @media (max-height: 760px) and (min-width: 651px) {
-  .mk-stage { margin-top: calc(var(--u) * -120); }
+  .mk-title { font-size: min(calc(var(--u) * 260), 260px); }
+  .mk-stage { margin-top: calc(var(--u) * -180); }
   .mk-tagline { font-size: min(calc(var(--u) * 44), 44px); }
   .mk-ring { width: min(calc(var(--u) * 886), 92vw, max(300px, calc((100svh - 300px) * 0.858))); }
 }
