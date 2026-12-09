@@ -143,40 +143,32 @@
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="frame">
         <div class="section-intro">
-          <p class="label">Selected work</p>
           <h2 id="work-title">Proof you can open.</h2>
           <p class="section-note">No stock testimonials and no borrowed logos. These are things we built that you can load, click and test yourself.</p>
         </div>
         <div class="work-grid">
-          <article class="work-card">
-            <div class="work-thumb thumb-thermal" aria-hidden="true"><span class="work-plate">gethooksmith.com</span></div>
+          <article class="work-card"><div class="work-inner"><div class="work-thumb thumb-thermal" aria-hidden="true"><span class="work-plate">gethooksmith.com</span></div>
             <h3>This site</h3>
             <p>The agency home you are reading: design, copy, SEO structure and structured data, shipped as one fast page. You found it through search - that is the point.</p>
-            <p class="work-meta">Web · SEO · GEO</p>
-          </article>
-          <article class="work-card">
-            <div class="work-thumb"><img src="/assets/rust-desktop.png" width="640" height="400" alt="OpenBot rebuilt in Rust - native desktop app with agent sidebar and conversation pane"></div>
+            <p class="work-meta">Web · SEO · GEO</p></div></article>
+          <article class="work-card"><div class="work-inner"><div class="work-thumb"><img src="/assets/rust-desktop.png" width="640" height="400" alt="OpenBot rebuilt in Rust - native desktop app with agent sidebar and conversation pane"></div>
             <h3>OpenBot, rebuilt in Rust</h3>
             <p>We took an agent platform apart and rebuilt it natively in Rust with a Rune desktop app: daemon, scheduler, provider lanes and search - 308 tests passing.</p>
-            <p class="work-meta">Product build · Rust · Desktop</p>
-          </article>
-          <article class="work-card">
-            <div class="work-thumb thumb-system" aria-hidden="true">
+            <p class="work-meta">Product build · Rust · Desktop</p></div></article>
+          <article class="work-card"><div class="work-inner"><div class="work-thumb thumb-system" aria-hidden="true">
               <span class="sys-row"><span>Search</span><span>Site</span></span>
               <span class="sys-row"><span>Call answered</span><span>Estimate sent</span></span>
               <span class="sys-row"><span>Follow-up</span><span class="sys-heat">Job booked</span></span>
             </div>
             <h3>Restoration growth system</h3>
             <p>The offer Hooksmith was founded on: campaigns, call intake and estimate follow-up set up for water and fire restoration companies, measured by source.</p>
-            <p class="work-meta">Service system · Intake · Follow-up</p>
-          </article>
+            <p class="work-meta">Service system · Intake · Follow-up</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="frame process" id="process" aria-labelledby="process-title">
       <div class="section-intro">
-        <p class="label">Process</p>
         <h2 id="process-title">Start where work is getting lost.</h2>
       </div>
       <ol class="process-list">
@@ -201,7 +193,6 @@
 
     <section class="frame faq" aria-labelledby="faq-title">
       <div class="section-intro">
-        <p class="label">Questions</p>
         <h2 id="faq-title">Asked, answered.</h2>
       </div>
       <div class="faq-list">
@@ -223,11 +214,10 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="frame contact-inner">
         <div>
-          <p class="label">Contact</p>
           <h2 id="contact-title">Tell us where work stalls.</h2>
           <p>Share your service area and what you want to improve - the site, your search visibility, or the follow-up after inquiries arrive. We will use that to see where Hooksmith can help.</p>
         </div>
-        <a class="button" href="mailto:gethooksmith@gmail.com?subject=Website%20and%20search%20project&amp;body=Hi%20Hooksmith%2C%0A%0ABusiness%3A%0AService%20area%3A%0AWhat%20I%20want%20to%20improve%3A">Email Hooksmith <span aria-hidden="true">↗</span></a>
+        <a class="button" href="mailto:gethooksmith@gmail.com?subject=Website%20and%20search%20project&amp;body=Hi%20Hooksmith%2C%0A%0ABusiness%3A%0AService%20area%3A%0AWhat%20I%20want%20to%20improve%3A"><span>Contact</span><span class="btn-icon" aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -281,23 +271,21 @@
         document.addEventListener("mouseleave", function () { gx = 0; gy = 0; grot = 0; kick(); });
       }
 
-      // Statement words fill grey to bone as the section scrolls through.
+      // Statement words fill grey to bone with a stagger when seen.
       var st = document.querySelector("[data-statement]");
       if (st) {
         var words = st.textContent.trim().split(/\s+/);
-        st.innerHTML = words.map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
+        st.innerHTML = words.map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + "</span>"; }).join(" ");
         var spans = st.querySelectorAll(".w");
-        function fill() {
-          if (reduced) { spans.forEach(function (s) { s.classList.add("on"); }); return; }
-          var r = st.getBoundingClientRect();
-          var vh = window.innerHeight || 1;
-          var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
-          p = Math.max(0, Math.min(1, p));
-          var lit = Math.floor(p * (spans.length + 3));
-          spans.forEach(function (s, i) { s.classList.toggle("on", i < lit); });
+        function lightAll() { spans.forEach(function (sp) { sp.classList.add("on"); }); }
+        if (reduced || !("IntersectionObserver" in window)) {
+          lightAll();
+        } else {
+          var sio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { lightAll(); sio.disconnect(); } });
+          }, { threshold: 0.35 });
+          sio.observe(st);
         }
-        fill();
-        if (!reduced) window.addEventListener("scroll", fill, { passive: true });
       }
 
       // Counters count up once when seen.
