@@ -650,9 +650,3 @@ h1 em { font-style: normal; color: var(--heat); }
 }
 html, body { overflow-x: clip; }
 .mq { overflow: clip; }
-.stk-card:nth-child(4) { top: 180px; }
-.stk-card:nth-child(5) { top: 208px; }
-@media (max-width: 650px) {
-  .stk-card:nth-child(4) { top: 132px; }
-  .stk-card:nth-child(5) { top: 152px; }
-}
