@@ -43,7 +43,8 @@ for (const [route, html] of pages) {
 }
 
 const homepage = pages.get("/");
-assert.match(homepage, /<h1[^>]*>[\s\S]*?Websites[\s\S]*?get found\.<\/em>/);
+assert.match(homepage, /<h1[^>]*aria-label="Hooksmith">/);
+assert.ok(homepage.includes("/assets/ring.webp") && readFileSync(join(root, "assets/site.css"), "utf8").includes("wall.webp"), "MK hero media");
 for (const service of ["Websites", "SEO", "Demand generation", "Inquiry handling", "Lead follow-up", "Reviews and referrals"]) {
   assert.ok(homepage.includes(`<h3>${service}</h3>`), service);
 }
