@@ -672,17 +672,17 @@ html, body { overflow-x: clip; }
 @media print { .about-text .ch { opacity: 1 !important; } .mq-tile video { display: none; } }
 
 @media (max-height: 760px) and (min-width: 651px) {
-  .mk-title { font-size: min(calc(var(--u) * 260), 260px); }
-  .mk-stage { margin-top: calc(var(--u) * -180); }
+  .mk-title { font-size: min(calc(var(--u) * 265), 300px); }
+  .mk-stage { margin-top: calc(var(--u) * -190); }
   .mk-tagline { font-size: min(calc(var(--u) * 44), 44px); }
-  .mk-ring { width: min(calc(var(--u) * 886), 92vw, max(300px, calc((100svh - 300px) * 0.858))); }
+  .mk-ring { width: min(calc(var(--u) * 886), 92vw, max(280px, calc((100svh - 340px) * 0.858))); }
 }
 @media (max-height: 500px) and (min-width: 651px) {
   .mk-hero { justify-content: center; }
   .mk-nav { padding-top: 8px; }
   .mk-title { font-size: 54px; margin: 0 0 0 14px; max-width: 44%; }
   .mk-stage { position: static; margin-top: 6px; align-items: flex-start; padding-left: 14px; max-width: 44%; }
-  .mk-ring { position: absolute; right: 14px; top: 50%; margin-top: -175px; width: 300px; }
+  .mk-ring { position: absolute; right: 110px; top: 50%; margin-top: -175px; width: 300px; }
   .mk-tagline { font-size: 18px; margin-top: 0; text-align: left; }
   .mk-cta-wrap { justify-content: flex-start; margin-top: 10px; }
   .hs-pill { padding: 10px 26px; font-size: .78rem; }
