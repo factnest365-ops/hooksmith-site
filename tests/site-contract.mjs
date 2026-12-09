@@ -26,7 +26,7 @@ for (const [route, html] of pages) {
   assert.match(html, /<main id="main">/, route);
   assert.match(html, /href="\/company"/, route);
   assert.match(html, /href="\/careers"/, route);
-  assert.doesNotMatch(html, /\b(?:India|Cairo|Egypt|Father|contracting party)\b/i, route);
+  assert.doesNotMatch(html, /\b(?:Cairo|Egypt|Father|contracting party|restoration|water|fire)\b/i, route);
   assert.doesNotMatch(html, /\$\s*\d|two.second|free month|tel:|<form\b/i, route);
 
   for (const [, link] of html.matchAll(/\b(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
@@ -43,6 +43,13 @@ for (const [route, html] of pages) {
 }
 
 const homepage = pages.get("/");
+const schema = JSON.parse(homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(schema.areaServed, "Worldwide", "Hooksmith serves clients worldwide");
+assert.match(pages.get("/company"), /India-based web design studio serving clients worldwide/);
+for (const route of ["/company", "/careers"]) {
+  assert.match(pages.get(route), /local service businesses/);
+  assert.doesNotMatch(pages.get(route), /growth (?:partner|systems)/i);
+}
 assert.doesNotMatch(homepage, /\/assets\/web(?:1|2|4|8|9|10|11)\.(?:mp4|jpg)/, "Do not serve the still clip or template previews with baked-in proof claims");
 assert.equal(existsSync(join(root, "assets/web9.mp4")), false, "Remove the unused single-frame video");
 for (const asset of ["web1.mp4", "web1.jpg", "web2.mp4", "web2.jpg", "web4.mp4", "web4.jpg", "web8.mp4", "web8.jpg", "web9.jpg", "web10.mp4", "web10.jpg", "web11.mp4", "web11.jpg"]) {
