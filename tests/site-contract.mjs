@@ -45,10 +45,12 @@ for (const [route, html] of pages) {
 const homepage = pages.get("/");
 assert.match(homepage, /<h1[^>]*aria-label="Hooksmith">/);
 assert.ok(homepage.includes("/assets/ring.webp") && readFileSync(join(root, "assets/site.css"), "utf8").includes("wall.webp"), "MK hero media");
-for (const service of ["Websites", "SEO", "Demand generation", "Inquiry handling", "Lead follow-up", "Reviews and referrals"]) {
+for (const service of ["Business Websites", "Landing Pages", "Website Redesigns", "Mobile-First Design", "Tap-to-Call and WhatsApp Buttons", "Search-Ready Setup"]) {
   assert.ok(homepage.includes(`<h3>${service}</h3>`), service);
 }
-assert.equal([...homepage.matchAll(/href="mailto:([^?"]+)/g)].map(([, email]) => email).join(), "gethooksmith@gmail.com");
+assert.doesNotMatch(homepage, /OpenBot|rebuilt in Rust|Reviews and referrals|\bGEO\b/i, "Homepage stays web-design only");
+assert.equal(new Set([...homepage.matchAll(/href="mailto:([^?"]+)/g)].map(([, email]) => email)).size, 1, "One contact email");
+assert.ok(homepage.includes("mailto:gethooksmith@gmail.com"), "Contact email");
 assert.doesNotMatch(homepage, /id="(?:company|careers)"/, "Use standalone Company and Careers pages");
 assert.match(pages.get("/careers"), /No open positions/);
 assert.doesNotMatch(pages.get("/careers"), /apply now|mailto:/i);
